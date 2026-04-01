@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My games portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background-color: black;
+            margin: 0;
+            padding: 20px;
+            color: orange;
+        }
+        h1 {
+            color: red;
+            margin-bottom: 10px;
+        }
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .game-card {
+            background-color: green;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            background-color: #f0f8ff;
+        }
+        .game-card h2 {
+            margin: 0 0 10px 0;
+            color: #2980b9;
+            font-size: 1.4em;
+        }
+        .game-card p {
+            margin: 0;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        footer {
+            margin-top: 50px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome at my games portal!</h1>
+    <p>choose a game to play:</p>
+
+    <div class="games-container">
+        <div class="game-card" onclick="window.location.href='spel1.html'">
+            <h2>Game 1: press as fast as possible on the circles</h2>
+            <p>press as fast as possible on the red circle to get as many points as possible!</p>
+        </div>
+        <div class="game-card" onclick="window.location.href='spel2.html'">
+            <h2>Game 2: Color match</h2>
+            <p>Match the colors before the time is up!</p>
+        </div>
+        <div class="game-card" onclick="window.location.href='spel3.html'">
+            <h2>Game 3: Pong</h2>
+            <p>the old-school classic game-boy game!</p>
+        </div>
+        <div class="game-card" onclick="window.location.href='spel4.html'">
+            <h2>Game 4: Snake</h2>
+            <p>Eat as many apples as possible and grow as log as possible!</p>
+        </div>
+        <div class="game-card" onclick="window.location.href='spel5.html'">
+            <h2>Game 5: Memory</h2>
+            <p>Find the matching cards!</p>
+        </div>
+        <div class="game-card" onclick="window.location.href='spel6.html'">
+            <h2>Game 6: Space Invaders</h2>
+            <p>Defend the earth against the aliens!</p>
+        </div>
+        <div class="game-card" onclick="window.location.href='spel7.html'">
+            <h2>Game 7: Tetris</h2>
+            <p>Turn and place the blocks in a row; who doesn't know this game!</p>
+        </div>
+        <div class="game-card" onclick="window.location.href='spel8.html'">
+            <h2>Game 8: Platformer</h2>
+            <p>Jump like mario and collect the coins!</p>
+        </div>
+        <div class="game-card" onclick="window.location.href='spel9.html'">
+            <h2>Game 9: Labyrinth</h2>
+            <p>Find the exit..</p>
+        </div>
+	<div class="game-card" onclick="window.location.href='spel10.html'">
+	    <h2>Game 10: Cookie Clicker</h2>
+	    <p>Click and Cookie</>
+	</div>
+	<div class="game-card" onclick="window.location.href='spel11.html'">
+	    <h2>Game 11: Jump Only</h2>
+	    <p>Walk?	No! (ONLY JUMPING ALLOWED!!!!)</p>
+	</div>
+    </div>
+
+    <footer>
+        <p>© 2026 My own games portal...  (all credits to me!)</p>
+    </footer>
+</body>
+</html>

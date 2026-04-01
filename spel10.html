@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spel 10: Cookie Clicker</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            background-color: #fff8dc;
+            margin: 0;
+            padding: 20px;
+            color: #8B4513;
+        }
+        h1 {
+            color: #8B4513;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        #gameArea {
+            margin: 20px auto;
+            text-align: center;
+        }
+        #cookie {
+            width: 200px;
+            height: 200px;
+            background-color: #d2b48c;
+            border-radius: 50%;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.1s;
+            font-size: 48px;
+            color: #8B4513;
+            user-select: none;
+        }
+        #cookie:active {
+            transform: scale(0.95);
+        }
+        #cookie img {
+            width: 100%;
+            border-radius: 50%;
+        }
+        #scoreDisplay {
+            font-size: 2em;
+            font-weight: bold;
+            color: #8B4513;
+            margin: 10px;
+        }
+        #upgrades {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .upgrade {
+            background-color: #f5deb3;
+            border: 2px solid #8B4513;
+            border-radius: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 250px;
+        }
+        .upgrade:hover {
+            background-color: #e6c229;
+        }
+        .upgrade h3 {
+            margin: 5px 0;
+            color: #8B4513;
+        }
+        .upgrade p {
+            margin: 5px 0;
+            color: #5D4037;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: #8B4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cookie Clicker</h1>
+    <p>Klik op de koek om punten te verdienen en koop upgrades!</p>
+    <div id="gameArea">
+        <div id="scoreDisplay">Cookies: 0</div>
+        <div id="cookie">🍪</div>
+        <div id="upgrades">
+            <div class="upgrade" onclick="buyUpgrade(1)">
+                <h3>Automatische Klikker</h3>
+                <p>Verdien 1 cookie per seconde</p>
+                <p>Kosten: 10 cookies</p>
+            </div>
+            <div class="upgrade" onclick="buyUpgrade(2)">
+                <h3>Grote Bakkerij</h3>
+                <p>Verdien 5 cookies per seconde</p>
+                <p>Kosten: 100 cookies</p>
+            </div>
+            <div class="upgrade" onclick="buyUpgrade(3)">
+                <h3>Cookie Fabriek</h3>
+                <p>Verdien 20 cookies per seconde</p>
+                <p>Kosten: 500 cookies</p>
+            </div>
+        </div>
+    </div>
+    <a href="/" class="back-button">Terug naar Startpagina</a>
+
+    <script>
+        let cookies = 0;
+        let cookiesPerSecond = 0;
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const cookie = document.getElementById('cookie');
+
+        // Klik op de cookie
+        cookie.addEventListener('click', () => {
+            cookies++;
+            updateScore();
+            animateCookie();
+        });
+
+        // Animaties voor de cookie
+        function animateCookie() {
+            cookie.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                cookie.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // Upgrades kopen
+        function buyUpgrade(type) {
+            switch (type) {
+                case 1:
+                    if (cookies >= 10) {
+                        cookies -= 10;
+                        cookiesPerSecond += 1;
+                    }
+                    break;
+                case 2:
+                    if (cookies >= 100) {
+                        cookies -= 100;
+                        cookiesPerSecond += 5;
+                    }
+                    break;
+                case 3:
+                    if (cookies >= 500) {
+                        cookies -= 500;
+                        cookiesPerSecond += 20;
+                    }
+                    break;
+            }
+            updateScore();
+        }
+
+        // Score updaten
+        function updateScore() {
+            scoreDisplay.textContent = `Cookies: ${cookies} (${cookiesPerSecond}/s)`;
+        }
+
+        // Passieve inkomsten
+        setInterval(() => {
+            cookies += cookiesPerSecond;
+            updateScore();
+        }, 1000);
+    </script>
+</body>
+</html>

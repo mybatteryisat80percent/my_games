@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spel 1: Klik de Cirkel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .game-area {
+            width: 500px;
+            height: 500px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        #score {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        #timer {
+            font-size: 1.2em;
+            color: #e74c3c;
+            margin: 10px;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Spel 1: Klik de Cirkel</h1>
+    <p>Klik zo snel mogelijk op de cirkel om punten te scoren.</p>
+    <p>Score: <span id="score">0</span></p>
+    <p id="timer">Tijd: 30</p>
+    <div class="game-area">
+        <div id="circle"></div>
+    </div>
+    <a href="/" class="back-button">Terug naar Startpagina</a>
+
+    <script>
+        const circle = document.getElementById('circle');
+        const scoreElement = document.getElementById('score');
+        const timerElement = document.getElementById('timer');
+        const gameArea = document.querySelector('.game-area');
+
+        let score = 0;
+        let timeLeft = 30;
+        let gameActive = true;
+
+        // Stijl voor de cirkel
+        circle.style.width = '50px';
+        circle.style.height = '50px';
+        circle.style.backgroundColor = 'red';
+        circle.style.borderRadius = '50%';
+        circle.style.position = 'absolute';
+        moveCircle();
+
+        // Timer
+        const timer = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = `Tijd: ${timeLeft}`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                gameActive = false;
+                alert(`Game over! Je score: ${score}`);
+            }
+        }, 1000);
+
+        // Cirkel verplaatsen
+        function moveCircle() {
+            if (!gameActive) return;
+            const x = Math.random() * (gameArea.offsetWidth - 50);
+            const y = Math.random() * (gameArea.offsetHeight - 50);
+            circle.style.left = `${x}px`;
+            circle.style.top = `${y}px`;
+        }
+
+        // Klik op de cirkel
+        circle.addEventListener('click', () => {
+            if (!gameActive) return;
+            score++;
+            scoreElement.textContent = score;
+            moveCircle();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spel 2: Kleuren Match</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .game-area {
+            width: 500px;
+            height: 300px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        #color-box {
+            width: 200px;
+            height: 100px;
+            margin: 20px;
+            border: 2px solid #333;
+        }
+        .color-options {
+            display: flex;
+            gap: 10px;
+        }
+        .color-option {
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        #score {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 10px;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Spel 2: Kleuren Match</h1>
+    <p>Klik op de kleur die overeenkomt met de tekstkleur.</p>
+    <p>Score: <span id="score">0</span></p>
+    <div class="game-area">
+        <div id="color-box"></div>
+        <p id="color-text">Kleur</p>
+        <div class="color-options">
+            <div class="color-option" data-color="red"></div>
+            <div class="color-option" data-color="blue"></div>
+            <div class="color-option" data-color="green"></div>
+        </div>
+    </div>
+    <a href="/" class="back-button">Terug naar Startpagina</a>
+
+    <script>
+        const colorBox = document.getElementById('color-box');
+        const colorText = document.getElementById('color-text');
+        const colorOptions = document.querySelectorAll('.color-option');
+        const scoreElement = document.getElementById('score');
+
+        const colors = ['red', 'blue', 'green'];
+        let score = 0;
+
+        function setRandomColor() {
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            colorBox.style.backgroundColor = randomColor;
+            const textColor = colors[Math.floor(Math.random() * colors.length)];
+            colorText.textContent = textColor;
+            colorText.style.color = textColor;
+        }
+
+        colorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const selectedColor = option.getAttribute('data-color');
+                if (selectedColor === colorText.textContent) {
+                    score++;
+                    scoreElement.textContent = score;
+                }
+                setRandomColor();
+            });
+        });
+
+        setRandomColor();
+    </script>
+</body>
+</html>

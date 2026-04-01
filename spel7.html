@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spel 7: Tetris</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        #gameCanvas {
+            background-color: #111;
+            display: block;
+            margin: 20px auto;
+            border: 2px solid #333;
+        }
+        #score {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Spel 7: Tetris</h1>
+    <p>Gebruik de pijltoetsen om de blokken te bewegen en te draaien.</p>
+    <p>Score: <span id="score">0</span></p>
+    <canvas id="gameCanvas" width="300" height="600"></canvas>
+    <a href="/" class="back-button">Terug naar Startpagina</a>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+
+        const gridSize = 30;
+        const cols = canvas.width / gridSize;
+        const rows = canvas.height / gridSize;
+
+        let board = Array(rows).fill().map(() => Array(cols).fill(0));
+        let score = 0;
+
+        const pieces = [
+            [[1, 1, 1, 1]], // I
+            [[1, 1], [1, 1]], // O
+            [[1, 1, 1], [0, 1, 0]], // T
+            [[1, 1, 1], [1, 0, 0]], // L
+            [[1, 1, 1], [0, 0, 1]], // J
+            [[0, 1, 1], [1, 1, 0]], // S
+            [[1, 1, 0], [0, 1, 1]]  // Z
+        ];
+
+        let currentPiece = null;
+        let currentX = 0;
+        let currentY = 0;
+
+        function drawBoard() {
+            ctx.fillStyle = '#111';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let y = 0; y < rows; y++) {
+                for (let x = 0; x < cols; x++) {
+                    if (board[y][x]) {
+                        ctx.fillStyle = getColor(board[y][x]);
+                        ctx.fillRect(x * gridSize, y * gridSize, gridSize - 1, gridSize - 1);
+                    }
+                }
+            }
+        }
+
+        function drawPiece() {
+            if (!currentPiece) return;
+
+            for (let y = 0; y < currentPiece.length; y++) {
+                for (let x = 0; x < currentPiece[y].length; x++) {
+                    if (currentPiece[y][x]) {
+                        ctx.fillStyle = getColor(currentPiece[y][x]);
+                        ctx.fillRect((currentX + x) * gridSize, (currentY + y) * gridSize, gridSize - 1, gridSize - 1);
+                    }
+                }
+            }
+        }
+
+        function getColor(value) {
+            const colors = ['', 'cyan', 'yellow', 'purple', 'orange', 'blue', 'green', 'red'];
+            return colors[value];
+        }
+
+        function newPiece() {
+            const pieceIndex = Math.floor(Math.random() * pieces.length);
+            currentPiece = pieces[pieceIndex];
+            currentX = Math.floor(cols / 2) - Math.floor(currentPiece[0].length / 2);
+            currentY = 0;
+
+            if (checkCollision()) {
+                alert(`Game over! Je score: ${score}`);
+                board = Array(rows).fill().map(() => Array(cols).fill(0));
+                score = 0;
+                scoreElement.textContent = score;
+            }
+        }
+
+        function checkCollision() {
+            for (let y = 0; y < currentPiece.length; y++) {
+                for (let x = 0; x < currentPiece[y].length; x++) {
+                    if (currentPiece[y][x] &&
+                        (currentY + y >= rows ||
+                         currentX + x < 0 ||
+                         currentX + x >= cols ||
+                         board[currentY + y][currentX + x])) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function mergePiece() {
+            for (let y = 0; y < currentPiece.length; y++) {
+                for (let x = 0; x < currentPiece[y].length; x++) {
+                    if (currentPiece[y][x]) {
+                        board[currentY + y][currentX + x] = currentPiece[y][x];
+                    }
+                }
+            }
+        }
+
+        function clearLines() {
+            for (let y = rows - 1; y >= 0; y--) {
+                if (board[y].every(cell => cell !== 0)) {
+                    board.splice(y, 1);
+                    board.unshift(Array(cols).fill(0));
+                    score += 10;
+                    scoreElement.textContent = score;
+                    y++;
+                }
+            }
+        }
+
+        function rotatePiece() {
+            const rotated = currentPiece[0].map((_, i) => currentPiece.map(row => row[i])).reverse();
+            const oldPiece = currentPiece;
+            currentPiece = rotated;
+
+            if (checkCollision()) {
+                currentPiece = oldPiece;
+            }
+        }
+
+        function movePiece(dx, dy) {
+            currentX += dx;
+            currentY += dy;
+
+            if (checkCollision()) {
+                currentX -= dx;
+                currentY -= dy;
+
+                if (dy === 1) {
+                    mergePiece();
+                    clearLines();
+                    newPiece();
+                }
+                return false;
+            }
+            return true;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            switch (e.key) {
+                case 'ArrowLeft':
+                    movePiece(-1, 0);
+                    break;
+                case 'ArrowRight':
+                    movePiece(1, 0);
+                    break;
+                case 'ArrowDown':
+                    movePiece(0, 1);
+                    break;
+                case 'ArrowUp':
+                    rotatePiece();
+                    break;
+            }
+        });
+
+        function draw() {
+            drawBoard();
+            drawPiece();
+            requestAnimationFrame(draw);
+        }
+
+        newPiece();
+        draw();
+
+        setInterval(() => {
+            movePiece(0, 1);
+        }, 500);
+    </script>
+</body>
+</html>
